@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Inventory Planner Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap');
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-blue-800">🏭 AI Inventory Replenishment System</h1>
+            <p class="text-gray-600 mt-2">ระบบจำลองการวางแผนสั่งซื้อสินค้า (คำนวณ DOH & Reorder Point)</p>
+        </header>
+
+        <div class="bg-white p-6 rounded-lg shadow-sm mb-6 border border-gray-200">
+            <h2 class="text-lg font-semibold mb-4 text-gray-700">⚙️ AI Forecast Parameters (จำลองข้อมูล)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 bg-blue-50 rounded border border-blue-100">
+                    <p class="text-sm text-blue-600">Total SKU</p>
+                    <p class="text-2xl font-bold">4 Items</p>
+                </div>
+                <div class="p-4 bg-green-50 rounded border border-green-100">
+                    <p class="text-sm text-green-600">Algorithm Model</p>
+                    <p class="text-2xl font-bold">Linear Regression</p>
+                </div>
+                <div class="p-4 bg-purple-50 rounded border border-purple-100">
+                    <p class="text-sm text-purple-600">Last Updated</p>
+                    <p class="text-2xl font-bold">Today</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                <h2 class="text-xl font-bold text-gray-800">📦 Planning Dashboard</h2>
+                <button onclick="renderTable()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm transition">
+                    Refresh Data
+                </button>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-600 uppercase text-sm leading-normal">
+                            <th class="py-3 px-6">Product Name</th>
+                            <th class="py-3 px-6">Type</th>
+                            <th class="py-3 px-6 text-right">Current Stock</th>
+                            <th class="py-3 px-6 text-right">Daily Usage<br>(AI Forecast)</th>
+                            <th class="py-3 px-6 text-center">DOH (Days)</th>
+                            <th class="py-3 px-6 text-center">Status</th>
+                            <th class="py-3 px-6 text-right">Suggested Order</th>
+                            <th class="py-3 px-6">Reason / Logic</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table" class="text-gray-600 text-sm font-light">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Mock Data (ข้อมูลจำลอง)
+        const products = [
+            {
+                id: 1,
+                name: "Chemical A (Tank 1)",
+                type: "Storage Tank",
+                current_stock: 5000,
+                capacity: 20000,
+                daily_usage: 800,
+                lead_time: 7,
+                safety_stock_days: 3,
+                moq: 0
+            },
+            {
+                id: 2,
+                name: "Chemical B (Tank 2)",
+                type: "Storage Tank",
+                current_stock: 2000,
+                capacity: 15000,
+                daily_usage: 600,
+                lead_time: 5,
+                safety_stock_days: 3,
+                moq: 0
+            },
+            {
+                id: 3,
+                name: "Dry Material X",
+                type: "Dry Product",
+                current_stock: 1000,
+                capacity: null,
+                daily_usage: 100,
+                lead_time: 14,
+                safety_stock_days: 7,
+                moq: 500
+            },
+            {
+                id: 4,
+                name: "Packaging Box Y",
+                type: "Dry Product",
+                current_stock: 5000,
+                capacity: null,
+                daily_usage: 200,
+                lead_time: 3,
+                safety_stock_days: 5,
+                moq: 1000
+            }
+        ];
+
+        // 2. Logic Calculation Function
+        function calculateReplenishment() {
+            const tableBody = document.getElementById('inventory-table');
+            tableBody.innerHTML = ''; // Clear old data
+
+            products.forEach(item => {
+                // คำนวณ DOH
+                let doh = item.current_stock / item.daily_usage;
+                
+                // คำนวณจุดสั่งซื้อ (Reorder Point)
+                let reorderPoint = (item.lead_time + item.safety_stock_days) * item.daily_usage;
+
+                let status = "OK";
+                let suggestedQty = 0;
+                let reason = "";
+                let statusClass = "bg-green-100 text-green-700";
+
+                // Check Condition
+                if (item.current_stock <= reorderPoint) {
+                    status = "ORDER NOW";
+                    statusClass = "bg-red-100 text-red-700 font-bold";
+
+                    if (item.type === "Storage Tank") {
+                        // Logic: Fill to Capacity
+                        suggestedQty = item.capacity - item.current_stock;
+                        reason = "Refill to Max Capacity";
+                    } else {
+                        // Logic: Dry Product (Cover 30 days demand)
+                        let targetDays = 30;
+                        let demand = (targetDays * item.daily_usage) - item.current_stock;
+                        
+                        // Check MOQ
+                        if (demand < item.moq) {
+                            suggestedQty = item.moq;
+                            reason = `Min Order Qty (${item.moq})`;
+                        } else {
+                            suggestedQty = demand;
+                            reason = `Cover ${targetDays} days usage`;
+                        }
+                    }
+                } else {
+                    status = "Sufficient";
+                    reason = `Stock > Reorder Point (${reorderPoint.toLocaleString()})`;
+                }
+
+                // Create Table Row
+                const row = `
+                    <tr class="border-b border-gray-200 hover:bg-gray-100">
+                        <td class="py-3 px-6 text-left whitespace-nowrap font-medium">${item.name}</td>
+                        <td class="py-3 px-6 text-left">
+                            <span class="bg-gray-200 text-gray-600 py-1 px-3 rounded-full text-xs">${item.type}</span>
+                        </td>
+                        <td class="py-3 px-6 text-right font-bold text-gray-700">${item.current_stock.toLocaleString()}</td>
+                        <td class="py-3 px-6 text-right">${item.daily_usage.toLocaleString()}</td>
+                        <td class="py-3 px-6 text-center">${doh.toFixed(1)}</td>
+                        <td class="py-3 px-6 text-center">
+                            <span class="${statusClass} py-1 px-3 rounded text-xs uppercase">${status}</span>
+                        </td>
+                        <td class="py-3 px-6 text-right font-bold text-blue-600">
+                            ${suggestedQty > 0 ? suggestedQty.toLocaleString() : '-'}
+                        </td>
+                        <td class="py-3 px-6 text-left text-xs text-gray-500">${reason}</td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        // Run on load
+        calculateReplenishment();
+    </script>
+</body>
+</html>
