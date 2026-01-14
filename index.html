@@ -13,12 +13,10 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         
-        /* Dropdown Styling */
         .dropdown-content { display: none; position: absolute; background-color: white; min-width: 350px; max-height: 400px; overflow-y: auto; box-shadow: 0px 10px 25px rgba(0,0,0,0.1); z-index: 50; border-radius: 16px; border: 1px solid #e5e7eb; margin-top: 8px; }
         .dropdown-content.show { display: block; }
-        .selected-tag { background-color: #eff6ff; color: #2563eb; border: 1px solid #dbeafe; padding: 4px 10px; border-radius: 8px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+        .selected-tag { background-color: #eff6ff; color: #2563eb; border: 1px solid #dbeafe; padding: 4px 10px; border-radius: 8px; font-size: 11px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
         
-        /* Checkbox Custom Style */
         .custom-checkbox { width: 18px; height: 18px; cursor: pointer; border-radius: 4px; border: 2px solid #d1d5db; appearance: none; position: relative; transition: all 0.2s; }
         .custom-checkbox:checked { background-color: #2563eb; border-color: #2563eb; }
         .custom-checkbox:checked::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: white; font-size: 10px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
@@ -29,7 +27,7 @@
     <!-- SIDEBAR -->
     <aside class="w-64 bg-[#0B1120] text-gray-400 flex flex-col shadow-2xl">
         <div class="p-6 flex items-center border-b border-gray-800">
-            <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center mr-3 shadow-lg">
+            <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center mr-3">
                 <i class="fa-solid fa-cube text-white text-xl"></i>
             </div>
             <div>
@@ -37,44 +35,34 @@
                 <p class="text-[10px] text-blue-400 font-semibold tracking-widest uppercase">Planning AI</p>
             </div>
         </div>
-
         <nav class="mt-6 px-4 space-y-1">
-            <div class="text-[10px] font-bold text-gray-600 mb-2 px-3 uppercase tracking-wider">Main Menu</div>
-            <a href="#" class="flex items-center px-4 py-3 rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-900/40 text-sm">
-                <i class="fa-solid fa-bezier-curve w-6"></i> จัดสรรสินค้า (Allocation)
+            <a href="#" class="flex items-center px-4 py-3 rounded-xl bg-blue-600 text-white shadow-lg text-sm">
+                <i class="fa-solid fa-bezier-curve w-6"></i> การวางแผนจัดสรร
             </a>
             <a href="#" class="flex items-center px-4 py-3 rounded-xl hover:bg-gray-800 transition-all text-sm">
-                <i class="fa-solid fa-warehouse w-6"></i> Inventory Monitor
+                <i class="fa-solid fa-warehouse w-6"></i> สต็อกคงเหลือ
             </a>
         </nav>
     </aside>
 
     <!-- MAIN CONTENT -->
     <main class="flex-1 flex flex-col overflow-hidden">
-        
-        <!-- TOP NAV -->
         <header class="h-16 bg-white border-b border-gray-200 flex justify-between items-center px-8 flex-none">
-            <div class="flex items-center">
-                <h2 class="text-lg font-bold text-gray-800 uppercase tracking-tight">Unified Strategic Allocation</h2>
-            </div>
+            <h2 class="text-lg font-bold text-gray-800 uppercase">Unified Strategic Allocation</h2>
             <div class="flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full border border-blue-100 text-xs font-bold">
                 <span class="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
-                AI Precision: 98.4%
+                System: Real-time Planning
             </div>
         </header>
 
-        <!-- CONTENT BODY -->
         <div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
-            
             <!-- FILTERS -->
             <section class="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 relative">
                 <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 items-start">
-                    
-                    <!-- Factory Filter -->
                     <div class="space-y-2">
                         <label class="text-[11px] font-bold text-gray-400 uppercase ml-1">โรงงาน (Factory)</label>
                         <select id="f-factory" onchange="updateUI()" class="w-full bg-gray-50 border-gray-200 rounded-xl text-sm p-3 focus:ring-2 focus:ring-blue-500 outline-none">
-                            <option value="All">ทั้งหมด (All Factories)</option>
+                            <option value="All">ทุกโรงงาน</option>
                             <option value="บางนา กม.21">บางนา กม.21</option>
                             <option value="โคกกรวด">โคกกรวด</option>
                             <option value="ลำพูน">ลำพูน</option>
@@ -88,162 +76,102 @@
                             <option value="ปักธงชัย">ปักธงชัย</option>
                         </select>
                     </div>
-
-                    <!-- Vendor Filter -->
                     <div class="space-y-2">
                         <label class="text-[11px] font-bold text-gray-400 uppercase ml-1">ผู้ขาย (Vendor)</label>
                         <select id="f-vendor" onchange="updateUI()" class="w-full bg-gray-50 border-gray-200 rounded-xl text-sm p-3 focus:ring-2 focus:ring-blue-500 outline-none">
-                            <option value="All">ทั้งหมด (All Vendors)</option>
+                            <option value="All">ทุกผู้ขาย</option>
                             <option value="Danisco">Danisco</option>
                             <option value="AB Vista">AB Vista</option>
                             <option value="TROUW">TROUW</option>
                             <option value="Kemin">Kemin</option>
                         </select>
                     </div>
-
-                    <!-- Multi-select Product Search -->
-                    <div class="space-y-2 relative md:col-span-2 lg:col-span-2">
+                    <div class="space-y-2 relative md:col-span-2">
                         <label class="text-[11px] font-bold text-gray-400 uppercase ml-1">ค้นหาสินค้า (Search Group/Common/Name)</label>
                         <div class="relative" id="productDropdownContainer">
                             <div class="relative">
                                 <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
                                 <input type="text" id="productSearchInput" onfocus="showDropdown()" oninput="filterDropdown()" placeholder="พิมพ์ 'betain', 'enzyme'..." class="w-full bg-gray-50 border-gray-200 rounded-xl text-sm pl-11 p-3 focus:ring-2 focus:ring-blue-500 outline-none">
                             </div>
-                            <div id="productDropdown" class="dropdown-content custom-scrollbar">
-                                <!-- JS will inject items with checkboxes -->
-                            </div>
+                            <div id="productDropdown" class="dropdown-content custom-scrollbar"></div>
                         </div>
-                        <div id="selectedProducts" class="flex flex-wrap gap-2 mt-2">
-                            <!-- Tags here -->
-                        </div>
+                        <div id="selectedProducts" class="flex flex-wrap gap-2 mt-2"></div>
                     </div>
-
-                    <div class="flex items-center gap-2 pt-6">
+                    <div class="pt-6">
                         <button onclick="clearFilters()" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-3 rounded-xl transition text-sm">
-                            <i class="fa-solid fa-trash-can mr-2"></i> CLEAR
+                            <i class="fa-solid fa-rotate-right mr-2"></i> RESET
                         </button>
                     </div>
                 </div>
             </section>
 
             <!-- DATA TABLE -->
-            <section class="bg-white rounded-[2.5rem] shadow-xl border border-gray-100 overflow-hidden flex flex-col">
+            <section class="bg-white rounded-[2.5rem] shadow-xl border border-gray-100 overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left whitespace-nowrap">
                         <thead class="bg-gray-50 text-[11px] font-bold text-gray-500 uppercase tracking-widest border-b border-gray-100">
                             <tr>
-                                <th class="px-8 py-5">Product & Storage</th>
-                                <th class="px-6 py-5">Visual Stock (Tank)</th>
-                                <th class="px-6 py-5 text-right">Vendor</th>
+                                <th class="px-8 py-5">โรงงาน (Factory)</th>
+                                <th class="px-6 py-5">สินค้า & ประเภท (Product)</th>
+                                <th class="px-6 py-5">Visual Stock / Ullage</th>
                                 <th class="px-6 py-5 text-right">Balance</th>
-                                <th class="px-6 py-5 text-right text-blue-600">Daily Forecast</th>
+                                <th class="px-6 py-5 text-right text-blue-600">Usage/Day</th>
                                 <th class="px-6 py-5 text-center">DOH</th>
-                                <th class="px-6 py-5 text-center">Status</th>
-                                <th class="px-6 py-5 text-right bg-blue-50 text-blue-700">AI Suggested</th>
+                                <th class="px-6 py-5 text-right bg-blue-50 text-blue-700">AI Suggest (Qty)</th>
+                                <th class="px-8 py-5 bg-blue-50 text-blue-700">Planning Recommendation</th>
                             </tr>
                         </thead>
-                        <tbody id="table-body" class="divide-y divide-gray-50 text-sm">
-                            <!-- Data injection -->
-                        </tbody>
+                        <tbody id="table-body" class="divide-y divide-gray-50 text-sm"></tbody>
                     </table>
-                </div>
-                <div class="p-6 bg-gray-50 border-t border-gray-100 flex justify-between items-center text-xs text-gray-500 uppercase font-bold tracking-widest">
-                    <div id="stat-summary">Showing 0 Items</div>
-                    <div class="flex items-center gap-2 text-blue-600">
-                        <i class="fa-solid fa-circle-check"></i> Analysis Synchronized
-                    </div>
                 </div>
             </section>
         </div>
     </main>
 
     <script>
-        // MASTER DATA
         const hybridInventory = [
-            { id: 1, main: "Betaine", sub: "Betaine Liquid", common: "Betaine Liquid", name: "BETAFIN LQD 38%", packing: "ISO", vendor: "Danisco", factory: "บางนา กม.21", stock: 4500, cap: 25000, usage: 1200, lt: 7, safety: 3, moq: 0, storage: "Tank" },
-            { id: 2, main: "Betaine", sub: "Betaine Liquid", common: "Betaine Liquid", name: "BETAFIN LQD 38%", packing: "Flexi", vendor: "Danisco", factory: "ท่าเรือ", stock: 3200, cap: 20000, usage: 800, lt: 7, safety: 3, moq: 0, storage: "Tank" },
-            { id: 3, main: "Betaine", sub: "Betaine Liquid", common: "Betaine Liquid", name: "VISTABET LIQUID 32%", packing: "Flexi", vendor: "AB Vista", factory: "โคกกรวด", stock: 15000, cap: 20000, usage: 900, lt: 10, safety: 5, moq: 0, storage: "Tank" },
-            { id: 4, main: "Betaine", sub: "Betaine Liquid", common: "Betaine Liquid", name: "VISTABET LIQUID 32%", packing: "IBC", vendor: "AB Vista", factory: "ลำพูน", stock: 500, cap: null, usage: 50, lt: 10, safety: 2, moq: 1, storage: "Pack" },
-            { id: 5, main: "Betaine", sub: "Betaine Liquid", common: "Betaine Liquid", name: "TNIBETAIN LIQUID IP", packing: "ISO", vendor: "TROUW", factory: "ราชบุรี", stock: 2000, cap: 25000, usage: 1100, lt: 14, safety: 5, moq: 0, storage: "Tank" },
-            { id: 6, main: "ANTIMOLD", sub: "", common: "Antimold", name: "MYCO CURB LIQUID", packing: "Flexi", vendor: "Kemin", factory: "ศรีราชา", stock: 8000, cap: 15000, usage: 1200, lt: 7, safety: 3, moq: 0, storage: "Tank" },
-            { id: 7, main: "ENZYMES", sub: "MULTI NSP", common: "AXTRA PRIME 501 T", name: "AXTRA PRIME 501 T", packing: "SBO", vendor: "Danisco", factory: "กบินทร์บุรี", stock: 250, cap: null, usage: 45, lt: 21, safety: 7, moq: 100, storage: "Pack" },
-            { id: 8, main: "PROBIOTICS", sub: "ENVIVA PRO", common: "ENVIVA PRO 202 GT", name: "ENVIVA PRO 202 GT", packing: "SBO", vendor: "Danisco", factory: "พิษณุโลก", stock: 400, cap: null, usage: 30, lt: 30, safety: 10, moq: 50, storage: "Pack" }
+            // ตัวอย่างโรงงานเดียวกันที่มีทั้ง ISO และ IBC
+            { id: 1, name: "BETAFIN LQD 38%", packing: "ISO", vendor: "Danisco", factory: "บางนา กม.21", stock: 2000, cap: 25000, usage: 1200, lt: 7, safety: 3, moq: 0, storage: "Tank", load_size: 24000 },
+            { id: 2, name: "BETAFIN LQD 38%", packing: "IBC", vendor: "Danisco", factory: "บางนา กม.21", stock: 1200, cap: null, usage: 100, lt: 7, safety: 3, moq: 1, storage: "Pack", load_size: null },
+            
+            { id: 3, name: "VISTABET LIQUID 32%", packing: "Flexi", vendor: "AB Vista", factory: "โคกกรวด", stock: 18000, cap: 20000, usage: 900, lt: 10, safety: 5, moq: 0, storage: "Tank", load_size: 20000 },
+            { id: 4, name: "TNIBETAIN LIQUID IP", packing: "ISO", vendor: "TROUW", factory: "ราชบุรี", stock: 5000, cap: 25000, usage: 1100, lt: 14, safety: 5, moq: 0, storage: "Tank", load_size: 24000 },
+            { id: 5, name: "MYCO CURB LIQUID", packing: "IBC", vendor: "Kemin", factory: "ศรีราชา", stock: 450, cap: null, usage: 50, lt: 7, safety: 3, moq: 1, storage: "Pack", load_size: null },
+            { id: 6, name: "AXTRA PRIME 501 T", packing: "SBO", vendor: "Danisco", factory: "กบินทร์บุรี", stock: 250, cap: null, usage: 20, lt: 21, safety: 7, moq: 50, storage: "Pack", load_size: null }
         ];
 
         let selectedProducts = [];
         const dropdown = document.getElementById('productDropdown');
         const searchInput = document.getElementById('productSearchInput');
 
-        function showDropdown() {
-            dropdown.classList.add('show');
-            filterDropdown();
-        }
-
-        // Close dropdown when clicking outside the container
+        function showDropdown() { dropdown.classList.add('show'); filterDropdown(); }
         document.addEventListener('click', (e) => {
-            const container = document.getElementById('productDropdownContainer');
-            if (!container.contains(e.target)) {
-                dropdown.classList.remove('show');
-            }
+            if (!document.getElementById('productDropdownContainer').contains(e.target)) dropdown.classList.remove('show');
         });
 
         function filterDropdown() {
             const query = searchInput.value.toLowerCase();
-            
-            // Extract unique product list with search metadata
             const productMaster = [];
             hybridInventory.forEach(item => {
                 if (!productMaster.find(x => x.name === item.name)) {
-                    productMaster.push({
-                        name: item.name,
-                        searchString: `${item.main} ${item.sub} ${item.common} ${item.name}`.toLowerCase(),
-                        meta: `${item.main} | ${item.common}`
-                    });
+                    productMaster.push({ name: item.name, searchString: item.name.toLowerCase() });
                 }
             });
-
-            // Filter by query
             const filteredItems = productMaster.filter(item => item.searchString.includes(query));
-
-            dropdown.innerHTML = filteredItems.length ? '' : '<div class="p-4 text-xs text-gray-400">ไม่พบสินค้าที่ตรงกับคำค้นหา...</div>';
-            
+            dropdown.innerHTML = filteredItems.length ? '' : '<div class="p-4 text-xs text-gray-400">ไม่พบสินค้า...</div>';
             filteredItems.forEach(item => {
                 const isChecked = selectedProducts.includes(item.name);
                 const div = document.createElement('div');
                 div.className = "px-4 py-3 hover:bg-blue-50 cursor-pointer flex items-center justify-between border-b border-gray-50 last:border-0";
-                
-                div.innerHTML = `
-                    <div class="flex flex-col gap-0.5 pointer-events-none">
-                        <div class="text-sm font-bold text-gray-800">${item.name}</div>
-                        <div class="text-[10px] text-gray-400 font-bold uppercase">${item.meta}</div>
-                    </div>
-                    <input type="checkbox" class="custom-checkbox pointer-events-none" ${isChecked ? 'checked' : ''}>
-                `;
-                
-                div.onclick = (e) => {
-                    e.stopPropagation();
-                    toggleProduct(item.name);
-                };
+                div.innerHTML = `<div class="text-sm font-bold text-gray-800">${item.name}</div><input type="checkbox" class="custom-checkbox pointer-events-none" ${isChecked ? 'checked' : ''}>`;
+                div.onclick = (e) => { e.stopPropagation(); toggleProduct(item.name); };
                 dropdown.appendChild(div);
             });
         }
 
         function toggleProduct(name) {
-            if (selectedProducts.includes(name)) {
-                selectedProducts = selectedProducts.filter(p => p !== name);
-            } else {
-                selectedProducts.push(name);
-            }
-            renderTags();
-            filterDropdown(); // Refresh checkboxes in list
-            updateUI();
-        }
-
-        function removeProduct(name) {
-            selectedProducts = selectedProducts.filter(p => p !== name);
-            renderTags();
-            filterDropdown();
-            updateUI();
+            selectedProducts.includes(name) ? selectedProducts = selectedProducts.filter(p => p !== name) : selectedProducts.push(name);
+            renderTags(); filterDropdown(); updateUI();
         }
 
         function renderTags() {
@@ -251,23 +179,20 @@
             container.innerHTML = '';
             selectedProducts.forEach(p => {
                 const span = document.createElement('span');
-                span.className = "selected-tag shadow-sm animate-in fade-in duration-200";
-                span.innerHTML = `
-                    ${p} 
-                    <i class="fa-solid fa-circle-xmark cursor-pointer text-blue-300 hover:text-blue-500 transition-colors" onclick="removeProduct('${p}')"></i>
-                `;
+                span.className = "selected-tag shadow-sm";
+                span.innerHTML = `${p} <i class="fa-solid fa-circle-xmark cursor-pointer text-blue-300 hover:text-blue-500" onclick="removeProduct('${p}')"></i>`;
                 container.appendChild(span);
             });
         }
+
+        function removeProduct(name) { selectedProducts = selectedProducts.filter(p => p !== name); renderTags(); filterDropdown(); updateUI(); }
 
         function clearFilters() {
             selectedProducts = [];
             document.getElementById('f-factory').value = 'All';
             document.getElementById('f-vendor').value = 'All';
             searchInput.value = '';
-            renderTags();
-            updateUI();
-            filterDropdown();
+            renderTags(); updateUI(); filterDropdown();
         }
 
         function updateUI() {
@@ -283,66 +208,92 @@
             });
 
             body.innerHTML = '';
-            
             filtered.forEach(item => {
                 const doh = item.usage > 0 ? (item.stock / item.usage) : 999;
-                const reorderPoint = (item.lt + item.safety) * item.usage;
-                const isCritical = item.usage > 0 && item.stock <= reorderPoint;
                 const fillPercent = item.cap ? Math.min((item.stock / item.cap) * 100, 100) : 0;
+                const ullage = item.cap ? (item.cap - item.stock) : 0;
                 
                 let suggest = 0;
-                if(isCritical) {
-                    suggest = item.cap ? (item.cap - item.stock) : Math.max((30 * item.usage) - item.stock, item.moq);
+                let recommendation = "";
+                let recClass = "text-gray-500";
+
+                // AI PLANNING LOGIC
+                if (item.storage === "Tank") {
+                    // ตรรกะแบบ Bulk: เช็ค Ullage เทียบ Load Size
+                    if (doh <= (item.lt + item.safety)) {
+                        if (ullage >= item.load_size) {
+                            suggest = item.load_size;
+                            recommendation = `ส่งด่วน 1 ${item.packing} (${(item.load_size/1000).toFixed(0)}T). พื้นที่ว่างพอลงของได้`;
+                            recClass = "text-red-600 font-bold";
+                        } else {
+                            suggest = 0;
+                            recommendation = `รอระบายสต็อก! Ullage เหลือแค่ ${ullage.toLocaleString()}L ไม่พอลงรถ ${item.packing} (${(item.load_size/1000).toFixed(0)}T)`;
+                            recClass = "text-orange-600 font-bold";
+                        }
+                    } else {
+                        recommendation = "สต็อกยังเพียงพอสำหรับสัปดาห์นี้";
+                    }
+                } else {
+                    // ตรรกะแบบ Pack: เติมให้ครบ 30 วัน
+                    if (doh <= (item.lt + item.safety)) {
+                        suggest = Math.max((30 * item.usage) - item.stock, item.moq);
+                        recommendation = `เติมสินค้าให้ครอบคลุม 30 วัน (รวม ${suggest.toLocaleString()} Units)`;
+                        recClass = "text-blue-600 font-bold";
+                    } else {
+                        recommendation = "ระดับสต็อกปกติ";
+                    }
                 }
 
                 body.innerHTML += `
-                    <tr class="hover:bg-blue-50/20 transition-all">
-                        <td class="px-8 py-5">
+                    <tr class="hover:bg-blue-50/20 transition-all border-b border-gray-50">
+                        <td class="px-8 py-5 font-bold text-gray-800">${item.factory}</td>
+                        <td class="px-6 py-5">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl flex items-center justify-center ${item.storage === 'Tank' ? 'bg-blue-100 text-blue-600' : 'bg-amber-100 text-amber-600'}">
-                                    <i class="fa-solid ${item.storage === 'Tank' ? 'fa-fill-drip' : 'fa-box'}"></i>
+                                <div class="w-8 h-8 rounded-lg flex items-center justify-center ${item.storage === 'Tank' ? 'bg-blue-100 text-blue-600' : 'bg-amber-100 text-amber-600'}">
+                                    <i class="fa-solid ${item.storage === 'Tank' ? 'fa-truck-field' : 'fa-box-archive'}"></i>
                                 </div>
                                 <div>
-                                    <div class="font-bold text-gray-800 leading-tight">${item.name}</div>
-                                    <div class="text-[10px] text-gray-400 font-bold uppercase">${item.factory} • ${item.packing}</div>
+                                    <div class="font-bold text-gray-700">${item.name}</div>
+                                    <div class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">${item.packing} • ${item.vendor}</div>
                                 </div>
                             </div>
                         </td>
                         <td class="px-6 py-5">
                             ${item.storage === 'Tank' ? `
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-14 border-2 border-gray-100 rounded-lg relative bg-white flex items-end shadow-sm overflow-hidden">
-                                        <div class="w-full bg-blue-500 transition-all duration-1000" style="height: ${fillPercent}%"></div>
-                                        <div class="absolute inset-0 flex items-center justify-center text-[10px] font-black ${fillPercent > 50 ? 'text-white' : 'text-gray-600'}">
-                                            ${Math.round(fillPercent)}%
-                                        </div>
+                                    <div class="w-10 h-12 border-2 border-gray-100 rounded bg-white flex items-end relative overflow-hidden">
+                                        <div class="w-full bg-blue-500" style="height: ${fillPercent}%"></div>
+                                        <div class="absolute inset-0 flex items-center justify-center text-[9px] font-black">${Math.round(fillPercent)}%</div>
                                     </div>
-                                    <div class="text-[9px] text-gray-400 font-bold leading-tight">CAP: ${item.cap.toLocaleString()}<br>BAL: ${item.stock.toLocaleString()}</div>
+                                    <div class="text-[10px] text-gray-400 leading-tight">
+                                        Ullage: <span class="text-blue-600 font-bold">${ullage.toLocaleString()} L</span><br>
+                                        Cap: ${item.cap.toLocaleString()} L
+                                    </div>
                                 </div>
-                            ` : `<div class="text-[10px] text-gray-300 font-bold uppercase tracking-widest pl-2">Warehouse Pack</div>`}
+                            ` : `<div class="text-[10px] text-gray-300 italic">Warehouse Storage</div>`}
                         </td>
-                        <td class="px-6 py-5 text-right font-bold text-gray-400 text-xs">${item.vendor}</td>
                         <td class="px-6 py-5 text-right font-mono font-bold text-gray-700">${item.stock.toLocaleString()}</td>
                         <td class="px-6 py-5 text-right text-blue-600 font-bold">${item.usage.toLocaleString()}</td>
                         <td class="px-6 py-5 text-center">
-                            <span class="px-2 py-1 rounded text-xs font-bold ${item.usage > 0 && doh < 10 ? 'bg-red-50 text-red-600' : 'bg-gray-100 text-gray-600'}">
-                                ${item.usage > 0 ? doh.toFixed(1) : 'Inf.'} D
+                            <span class="px-2 py-1 rounded text-xs font-bold ${doh < 10 ? 'bg-red-50 text-red-600' : 'bg-gray-100 text-gray-600'}">
+                                ${doh.toFixed(1)} D
                             </span>
-                        </td>
-                        <td class="px-6 py-5 text-center">
-                            ${isCritical ? '<span class="text-[10px] font-black bg-red-600 text-white px-2 py-1 rounded-full animate-pulse tracking-tighter">REORDER</span>' : '<span class="text-[10px] font-black bg-green-100 text-green-700 px-2 py-1 rounded-full">HEALTHY</span>'}
                         </td>
                         <td class="px-6 py-5 text-right bg-blue-50 font-black text-blue-700 text-lg">
                             ${suggest > 0 ? suggest.toLocaleString() : '-'}
                         </td>
+                        <td class="px-8 py-5 bg-blue-50">
+                            <div class="flex gap-2 items-start">
+                                <i class="fa-solid fa-robot text-blue-400 mt-1"></i>
+                                <div class="text-[11px] leading-tight ${recClass}">${recommendation}</div>
+                            </div>
+                        </td>
                     </tr>
                 `;
             });
-
-            document.getElementById('stat-summary').innerText = `Displaying ${filtered.length} stock points`;
+            document.getElementById('stat-summary').innerText = `Planning active for ${filtered.length} locations`;
         }
 
-        // Initialize UI
         updateUI();
     </script>
 </body>
