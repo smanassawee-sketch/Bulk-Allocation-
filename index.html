@@ -46,14 +46,6 @@
             <button onclick="switchView('allocation')" id="nav-allocation" class="w-full flex items-center px-4 py-4 rounded-2xl hover:bg-slate-800 transition-all text-sm">
                 <i class="fa-solid fa-route w-8 text-lg"></i> แผนจัดสรรสินค้า
             </button>
-            <div class="h-8"></div>
-            <div class="text-[10px] font-black text-slate-500 mb-4 px-4 uppercase tracking-[2px]">Data Assets</div>
-            <button class="w-full flex items-center px-4 py-4 rounded-2xl hover:bg-slate-800 transition-all text-sm">
-                <i class="fa-solid fa-boxes-stacked w-8 text-lg"></i> Master Products
-            </button>
-            <button class="w-full flex items-center px-4 py-4 rounded-2xl hover:bg-slate-800 transition-all text-sm">
-                <i class="fa-solid fa-industry w-8 text-lg"></i> Warehouse Locations
-            </button>
         </nav>
 
         <div class="p-6 border-t border-slate-800">
@@ -123,6 +115,21 @@
 
             <!-- VIEW 1: DASHBOARD -->
             <div id="view-dashboard" class="space-y-8 animate-in fade-in slide-in-from-bottom-4">
+                
+                <!-- TOP CHART: MOVED UP -->
+                <div class="bg-white p-10 rounded-[3rem] shadow-xl shadow-slate-200/30 border border-slate-100">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <h4 class="text-lg font-black text-slate-800">Top 10 Lowest DOH (Avg. Product Level)</h4>
+                            <p class="text-xs text-slate-400 font-bold">ค่าเฉลี่ย DOH รายสินค้าจากโรงงานที่เลือก</p>
+                        </div>
+                    </div>
+                    <div class="h-[300px]">
+                        <canvas id="lowDohChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- STAT CARDS -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                     <div class="bg-white p-8 rounded-[2.5rem] stat-card border-l-8 border-l-red-500">
                         <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Critical DOH</p>
@@ -146,21 +153,21 @@
                     </div>
                 </div>
 
-                <!-- ALERT PANELS -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- ALERT PANELS (RED, ORANGE, GREEN) -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                    <!-- Critical -->
                     <div class="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden flex flex-col">
                         <div class="p-6 bg-red-50 border-b border-red-100 flex justify-between items-center">
                             <h5 class="text-sm font-black text-red-700 uppercase tracking-wider flex items-center gap-2">
-                                <i class="fa-solid fa-triangle-exclamation text-red-600"></i> Critical Status (< 7 Days)
+                                <i class="fa-solid fa-triangle-exclamation text-red-600"></i> Critical (< 7 D)
                             </h5>
                             <span id="count-critical" class="bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
                         </div>
-                        <div class="flex-1 max-h-[450px] overflow-y-auto custom-scrollbar">
+                        <div class="flex-1 max-h-[400px] overflow-y-auto custom-scrollbar">
                             <table class="w-full text-left alert-table">
                                 <thead class="text-[9px] font-black text-slate-400 uppercase tracking-widest">
                                     <tr>
                                         <th class="px-6 py-4">สินค้า</th>
-                                        <th class="px-4 py-4">โรงงาน</th>
                                         <th class="px-4 py-4 text-right">สต็อก</th>
                                         <th class="px-6 py-4 text-center">DOH</th>
                                     </tr>
@@ -170,19 +177,19 @@
                         </div>
                     </div>
 
+                    <!-- Warning -->
                     <div class="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden flex flex-col">
                         <div class="p-6 bg-orange-50 border-b border-orange-100 flex justify-between items-center">
                             <h5 class="text-sm font-black text-orange-700 uppercase tracking-wider flex items-center gap-2">
-                                <i class="fa-solid fa-clock text-orange-600"></i> Warning Status (7-14 Days)
+                                <i class="fa-solid fa-clock text-orange-600"></i> Warning (7-14 D)
                             </h5>
                             <span id="count-warning" class="bg-orange-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
                         </div>
-                        <div class="flex-1 max-h-[450px] overflow-y-auto custom-scrollbar">
+                        <div class="flex-1 max-h-[400px] overflow-y-auto custom-scrollbar">
                             <table class="w-full text-left alert-table">
                                 <thead class="text-[9px] font-black text-slate-400 uppercase tracking-widest">
                                     <tr>
                                         <th class="px-6 py-4">สินค้า</th>
-                                        <th class="px-4 py-4">โรงงาน</th>
                                         <th class="px-4 py-4 text-right">สต็อก</th>
                                         <th class="px-6 py-4 text-center">DOH</th>
                                     </tr>
@@ -191,17 +198,27 @@
                             </table>
                         </div>
                     </div>
-                </div>
 
-                <div class="bg-white p-10 rounded-[3rem] shadow-xl shadow-slate-200/30 border border-slate-100">
-                    <div class="flex justify-between items-start mb-8">
-                        <div>
-                            <h4 class="text-lg font-black text-slate-800">Top 10 Lowest DOH (Avg. Product Level)</h4>
-                            <p class="text-xs text-slate-400 font-bold">ค่าเฉลี่ย DOH รายสินค้าจากโรงงานที่เลือก</p>
+                    <!-- Healthy -->
+                    <div class="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-emerald-50 border-b border-emerald-100 flex justify-between items-center">
+                            <h5 class="text-sm font-black text-emerald-700 uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i> Healthy (> 14 D)
+                            </h5>
+                            <span id="count-healthy" class="bg-emerald-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
                         </div>
-                    </div>
-                    <div class="h-[400px]">
-                        <canvas id="lowDohChart"></canvas>
+                        <div class="flex-1 max-h-[400px] overflow-y-auto custom-scrollbar">
+                            <table class="w-full text-left alert-table">
+                                <thead class="text-[9px] font-black text-slate-400 uppercase tracking-widest">
+                                    <tr>
+                                        <th class="px-6 py-4">สินค้า</th>
+                                        <th class="px-4 py-4 text-right">สต็อก</th>
+                                        <th class="px-6 py-4 text-center">DOH</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="healthy-table-body" class="text-[11px] font-bold text-slate-600 divide-y divide-slate-50"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -211,11 +228,6 @@
                 <div class="bg-white rounded-[3rem] shadow-2xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
                     <div class="p-8 border-b border-slate-100 bg-slate-50/50 flex justify-between items-center">
                         <h4 class="font-black text-slate-800 uppercase tracking-widest text-sm">Inventory Allocation Matrix</h4>
-                        <div class="flex gap-2">
-                             <span class="status-badge bg-red-100 text-red-600">Critical</span>
-                             <span class="status-badge bg-orange-100 text-orange-600">Warning</span>
-                             <span class="status-badge bg-emerald-100 text-emerald-600">Healthy</span>
-                        </div>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left whitespace-nowrap">
@@ -226,7 +238,7 @@
                                     <th class="px-6 py-6 text-right">Inventory</th>
                                     <th class="px-6 py-6 text-right">Avg Usage</th>
                                     <th class="px-6 py-6 text-center">DOH</th>
-                                    <th class="px-6 py-6 text-right bg-blue-50/50 text-blue-700">AI Suggest (L/Kg)</th>
+                                    <th class="px-6 py-6 text-right bg-blue-50/50 text-blue-700">AI Suggest</th>
                                     <th class="px-8 py-6 bg-blue-50/50 text-blue-700">Action Plan</th>
                                 </tr>
                             </thead>
@@ -239,7 +251,6 @@
     </main>
 
     <script>
-        // Master Data with Main Group & Common Name added
         const masterProducts = [
             { name: "BETAFIN LQD 38%", packing: "ISO", vendor: "Danisco", group: "Betaine", common: "Betaine Liquid" },
             { name: "BETAFIN LQD 38%", packing: "Flexi", vendor: "Danisco", group: "Betaine", common: "Betaine Liquid" },
@@ -264,11 +275,10 @@
         let inventoryData = [];
         let idCounter = 1;
 
-        // Generate Mock Data
         locations.forEach(loc => {
             masterProducts.forEach(prod => {
                 if (Math.random() > 0.3) {
-                    let stock = Math.random() * 8000 + 500;
+                    let stock = Math.random() * 8000 + 100;
                     let usage = Math.random() * 400 + 20;
                     inventoryData.push({
                         id: idCounter++,
@@ -311,46 +321,32 @@
             });
         }
 
-        // --- PRODUCT FILTER DROPDOWN LOGIC ---
-        function showDropdown() { 
-            document.getElementById('productDropdown').classList.add('show'); 
-            filterDropdown(); 
-        }
-
+        function showDropdown() { document.getElementById('productDropdown').classList.add('show'); filterDropdown(); }
         document.addEventListener('click', (e) => {
             const container = document.getElementById('productDropdownContainer');
-            if (container && !container.contains(e.target)) {
-                document.getElementById('productDropdown').classList.remove('show');
-            }
+            if (container && !container.contains(e.target)) document.getElementById('productDropdown').classList.remove('show');
         });
 
         function filterDropdown() {
             const query = document.getElementById('productSearchInput').value.toLowerCase();
-            // Get unique products by name to avoid duplicates in list
             const uniqueProductInfo = [];
             const map = new Map();
             for (const item of masterProducts) {
                 if(!map.has(item.name)){
                     map.set(item.name, true);
-                    uniqueProductInfo.push({
-                        name: item.name,
-                        group: item.group,
-                        common: item.common
-                    });
+                    uniqueProductInfo.push({ name: item.name, group: item.group, common: item.common });
                 }
             }
 
             const filtered = uniqueProductInfo.filter(p => 
-                p.name.toLowerCase().includes(query) || 
-                p.group.toLowerCase().includes(query) || 
-                p.common.toLowerCase().includes(query)
+                p.name.toLowerCase().includes(query) || p.group.toLowerCase().includes(query) || p.common.toLowerCase().includes(query)
             );
 
             const dropdown = document.getElementById('productDropdown');
             dropdown.innerHTML = '';
             
             if (filtered.length === 0) {
-                dropdown.innerHTML = '<div class="p-6 text-center text-slate-400 text-xs">ไม่พบสินค้าที่ค้นหา</div>';
+                dropdown.innerHTML = '<div class="p-6 text-center text-slate-400 text-xs">ไม่พบสินค้า</div>';
                 return;
             }
 
@@ -361,14 +357,11 @@
                 div.innerHTML = `
                     <div>
                         <div class="text-sm font-black text-slate-700">${prod.name}</div>
-                        <div class="text-[10px] text-slate-400 font-medium uppercase tracking-tighter">
-                            ${prod.group} • ${prod.common}
-                        </div>
+                        <div class="text-[10px] text-slate-400 font-medium uppercase">${prod.group} • ${prod.common}</div>
                     </div>
                     <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${isChecked ? 'bg-blue-600 border-blue-600' : 'border-slate-200'}">
                         ${isChecked ? '<i class="fa-solid fa-check text-[10px] text-white"></i>' : ''}
-                    </div>
-                `;
+                    </div>`;
                 div.onclick = () => toggleProduct(prod.name);
                 dropdown.appendChild(div);
             });
@@ -390,8 +383,8 @@
             container.innerHTML = '';
             selectedProducts.forEach(p => {
                 const span = document.createElement('span');
-                span.className = "selected-tag shadow-sm animate-in zoom-in-95";
-                span.innerHTML = `${p} <i class="fa-solid fa-xmark cursor-pointer opacity-50 hover:opacity-100 ml-1" onclick="removeProduct('${p}')"></i>`;
+                span.className = "selected-tag shadow-sm";
+                span.innerHTML = `${p} <i class="fa-solid fa-xmark cursor-pointer opacity-50 ml-1" onclick="removeProduct('${p}')"></i>`;
                 container.appendChild(span);
             });
         }
@@ -426,15 +419,16 @@
 
             const criticalItems = processed.filter(i => i.doh < 7);
             const warningItems = processed.filter(i => i.doh >= 7 && i.doh <= 14);
+            const healthyItems = processed.filter(i => i.doh > 14);
 
             document.getElementById('stat-critical').innerText = criticalItems.length;
             document.getElementById('stat-warning').innerText = warningItems.length;
-            document.getElementById('stat-healthy').innerText = processed.filter(i => i.doh > 14).length;
+            document.getElementById('stat-healthy').innerText = healthyItems.length;
             document.getElementById('stat-total').innerText = [...new Set(filtered.map(f => f.factory))].length;
 
             if (currentView === 'dashboard') {
                 renderChart(processed);
-                renderAlertTables(criticalItems, warningItems);
+                renderAlertTables(criticalItems, warningItems, healthyItems);
             } else {
                 renderTable(processed);
             }
@@ -462,8 +456,8 @@
                     datasets: [{
                         data: sortedArr.map(i => i.avg.toFixed(1)),
                         backgroundColor: sortedArr.map(i => i.avg < 7 ? '#ef4444' : (i.avg <= 14 ? '#f97316' : '#10b981')),
-                        borderRadius: 12,
-                        barThickness: 30
+                        borderRadius: 10,
+                        barThickness: 25
                     }]
                 },
                 options: {
@@ -472,29 +466,30 @@
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        x: { grid: { borderDash: [5, 5] }, title: { display: true, text: 'Avg. Days on Hand' } },
-                        y: { ticks: { font: { family: 'Sarabun', weight: 'bold' } }, grid: { display: false } }
+                        x: { grid: { display: false }, title: { display: true, text: 'Avg. Days on Hand', font: { size: 10, weight: 'bold' } } },
+                        y: { ticks: { font: { family: 'Sarabun', size: 10, weight: 'bold' } }, grid: { display: false } }
                     }
                 }
             });
         }
 
-        function renderAlertTables(critical, warning) {
+        function renderAlertTables(critical, warning, healthy) {
             const critBody = document.getElementById('critical-table-body');
             const warnBody = document.getElementById('warning-table-body');
+            const healthyBody = document.getElementById('healthy-table-body');
             
             document.getElementById('count-critical').innerText = critical.length;
             document.getElementById('count-warning').innerText = warning.length;
+            document.getElementById('count-healthy').innerText = healthy.length;
 
             const createRows = (items, color) => {
-                if (!items.length) return `<tr><td colspan="4" class="p-10 text-center text-slate-300">ไม่มีรายการ</td></tr>`;
-                return items.sort((a,b)=>a.doh-b.doh).map(i => `
+                if (!items.length) return `<tr><td colspan="3" class="p-10 text-center text-slate-300">ไม่มีข้อมูล</td></tr>`;
+                return items.sort((a,b)=>a.doh-b.doh).slice(0, 50).map(i => `
                     <tr class="hover:bg-slate-50 transition-all">
                         <td class="px-6 py-4">
-                            <div class="text-slate-800">${i.name}</div>
-                            <div class="text-[9px] text-slate-400 font-bold uppercase">${i.packing}</div>
+                            <div class="text-slate-800 leading-tight">${i.name}</div>
+                            <div class="text-[8px] text-slate-400 font-bold uppercase">${i.factory}</div>
                         </td>
-                        <td class="px-4 py-4 text-slate-500">${i.factory}</td>
                         <td class="px-4 py-4 text-right text-slate-700 font-bold">${i.stock.toLocaleString()}</td>
                         <td class="px-6 py-4 text-center">
                             <span class="text-${color}-600 font-black">${i.doh.toFixed(1)}</span>
@@ -505,32 +500,23 @@
 
             critBody.innerHTML = createRows(critical, 'red');
             warnBody.innerHTML = createRows(warning, 'orange');
+            healthyBody.innerHTML = createRows(healthy, 'emerald');
         }
 
         function renderTable(data) {
             const body = document.getElementById('table-body');
             body.innerHTML = '';
             data.sort((a,b) => a.doh - b.doh).forEach(item => {
-                let suggest = 0, action = "Normal Stock", actionClass = "text-slate-400";
-                if (item.doh < 21) {
-                    suggest = Math.max((30 * item.usage) - item.stock, 0);
-                    action = item.doh < 7 ? "URGENT REPLENISH" : "PLAN ORDER";
-                    actionClass = item.doh < 7 ? "text-red-600 font-black" : "text-orange-600 font-black";
-                }
+                let suggest = Math.max((30 * item.usage) - item.stock, 0);
+                let action = item.doh < 7 ? "URGENT REPLENISH" : (item.doh < 21 ? "PLAN ORDER" : "NORMAL");
+                let actionClass = item.doh < 7 ? "text-red-600" : (item.doh < 21 ? "text-orange-600" : "text-slate-400");
+                
                 body.innerHTML += `
-                    <tr class="hover:bg-slate-50 border-b border-slate-50 transition-all">
-                        <td class="px-8 py-6">
-                            <div class="flex items-center gap-3">
-                                <div class="w-2 h-2 rounded-full ${item.doh < 7 ? 'bg-red-500' : (item.doh <= 14 ? 'bg-orange-500' : 'bg-emerald-500')}"></div>
-                                <span class="font-black text-slate-800">${item.factory}</span>
-                            </div>
-                        </td>
+                    <tr class="hover:bg-slate-50 transition-all">
+                        <td class="px-8 py-6 font-black text-slate-800">${item.factory}</td>
                         <td class="px-6 py-6">
                             <div class="font-black text-slate-700">${item.name}</div>
-                            <div class="flex gap-2 mt-1">
-                                <span class="text-[9px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 font-bold uppercase">${item.packing}</span>
-                                <span class="text-[9px] bg-blue-50 px-1.5 py-0.5 rounded text-blue-600 font-bold uppercase">${item.vendor}</span>
-                            </div>
+                            <div class="text-[9px] text-slate-400 font-bold uppercase">${item.packing} | ${item.vendor}</div>
                         </td>
                         <td class="px-6 py-6 text-right font-bold text-slate-800">${item.stock.toLocaleString()}</td>
                         <td class="px-6 py-6 text-right font-bold text-slate-400">${item.usage.toLocaleString()}</td>
@@ -539,8 +525,8 @@
                                 ${item.doh.toFixed(1)} Days
                             </span>
                         </td>
-                        <td class="px-6 py-6 text-right bg-blue-50/30 font-black text-blue-700 text-lg">${suggest > 0 ? Math.round(suggest).toLocaleString() : '-'}</td>
-                        <td class="px-8 py-6 bg-blue-50/30 text-[10px] uppercase tracking-wider ${actionClass}">${action}</td>
+                        <td class="px-6 py-6 text-right font-black text-blue-700 text-lg">${suggest > 0 ? Math.round(suggest).toLocaleString() : '-'}</td>
+                        <td class="px-8 py-6 text-[10px] font-bold ${actionClass}">${action}</td>
                     </tr>`;
             });
         }
